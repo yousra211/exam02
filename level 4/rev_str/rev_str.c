@@ -1,65 +1,32 @@
-#include <stdlib.h>
-#include <unistd.h>
-int ft_count_words(char *str)
-{
-	int i = 0;
-	int count = 0;
-	while(str[i])
-	{
-		if (str[i] != ' ' && str[i] != '\t')
-			count++;
-		i++;
-		while (str[i] && str[i] != ' ' && str[i] != '\t')
-			i++;
-		if (str[i] == ' ' || str[i] == '\t')
-			i++;
-	}
-	return (count);
-}
+#include "unistd.h"
 
-int ft_strrlen(char *str)
+int	main(int ac, char **av)
 {
-	int i = 0;
-	while (str[i] && str[i] != ' ' && str[i] != '\t')
-		i++;
-	return (i);
-}
+	int i;
+	int j;
+	int first_word;
 
-int main(int ac, char **av)
-{
-	char **p = NULL;
-	int i = 0;
-	int j = 0;
-	int k;
-	int len = ft_count_words(av[1]);
-
+	i = 0;
+	first_word = 0;
 	if (ac == 2)
 	{
-		p = malloc(sizeof(char *) * (len + 1));
-		if (!p)
-			return (1);
-		while (av[1][i] && j < len)
-		{	
-			if (av[1][i] == ' ' || av[1][i] == '\t')
-				i++;
-			k = 0;
-			p[j] = malloc((ft_strrlen(&av[1][i])) + 1);
-			// if (!p[i])
-			// 	return (NULL);
-			while (av[1][i] && av[1][i] != ' ' && av[1][i] != '\t')
-				p[j][k++] = av[1][i++];
-			p[j][k] = '\0';
-			j++;
+		while (av[1][i] != '\0')
+			i++;
+		i--;
+		while (i >= 0)
+		{
+			while (i >= 0 && (av[1][i] == ' ' || av[1][i] == '\t'))
+				i--;
+			j = i;
+			while (j >= 0 && av[1][j] != ' ' && av[1][j] != '\t')
+				j--;
+			if (first_word)
+				write(1, " ", 1);
+			write(1, &av[1][j + 1], i - j);
+			first_word = 1;
+			i = j;
 		}
-	p[j] = NULL;
-	len--;
-	while (len >= 0)
-	{
-		write(1, p[len], ft_strrlen(p[len]));
-		write(1, " ", 1);
-		len--;
-	}
 	}
 	write(1, "\n", 1);
-
+	return (0);
 }
